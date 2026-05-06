@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christel Mish Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: #c9c3d8;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeIn 0.35s ease-in-out;
+        }
+
+        .detail-panel {
+            display: block;
+            background: #ffffffcc;
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+            padding: 30px;
+            margin-top: 40px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .detail-panel.active {
+            display: block;
+        }
+
+        .detail-panel h2 {
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+
+        .detail-panel .detail-content {
+            line-height: 1.8;
+            color: #333;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HEADER */
+        .header {
+            background: #d9d9d9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 80px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-style: italic;
+            font-weight: bold;
+            color: #7a6bbd;
+            font-size: 20px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .nav a:hover {
+            color: #7a6bbd;
+            transform: scale(1.05);
+        }
+
+/* HERO */
+.hero {
+    display: grid;
+    grid-template-columns: 150px 1fr 200px;
+    align-items: center;
+    padding: 40px 80px 20px;
+}
+
+.profile-pic {
+    display: flex;
+    justify-content: center;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 6px solid #eee;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    animation: float 3s ease-in-out infinite;
+}
+
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-text {
+    text-align: center;
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.hero-text p {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.btn {
+    justify-self: end;
+    background: #b8aee0;
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+/* MAIN GRID */
+.main {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    padding: 20px 80px;
+}
+
+/* LEFT LABELS */
+.labels {
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* RIGHT CONTENT */
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* PROJECTS */
+.projects {
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+}
+
+.card {
+    background: #ececec;
+    padding: 25px;
+    border-radius: 15px;
+    width: 280px;
+    text-align: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.card img {
+    width: 180px;
+    margin-bottom: 15px;
+}
+
+.card button {
+    background: #b8aee0;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.card button:hover {
+    transform: scale(1.05);
+}
+
+/* SKILLS */
+.skills {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+.skill-box {
+    background: #ececec;
+    padding: 25px;
+    border-radius: 15px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+}
+
+.skill-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.skill-box img {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #b8aee0;
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+    cursor: pointer;
+    margin-top: 30px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: 80px;
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+    <div class="logo">Mish's</div>
+    <div class="nav">
+        <a href="#" onclick="showDetails('home'); return false;">HOME</a>
+        <a href="#" onclick="showDetails('about'); return false;">ABOUT</a>
+        <a href="#" onclick="showDetails('contact'); return false;">CONTACT</a>
+        <a href="#" onclick="showDetails('projects'); return false;">PROJECTS</a>
+    </div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+    <div class="hero">
+        <div class="profile-pic">
+            <img src="Screenshot 2026-05-07 030905.png" alt="Christel Mish">
+        </div>
+
+        <div class="hero-text">
+            <h1>Hi, I'm Christel Mish</h1>
+            <p>Computer Engineering Technology Student</p>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="labels">
+            <div>Projects</div>
+            <div>Skills</div>
+        </div>
+
+    <div class="content">
+        <!-- PROJECTS -->
+        <div class="projects">
+            <div class="card" style="cursor:pointer;">
+                <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png">
+                <button type="button" onclick="showDetails('project1')">View Project One</button>
+            </div>
+
+            <div class="card" style="cursor:pointer;">
+                <img src="https://cdn-icons-png.flaticon.com/512/4149/4149676.png">
+                <button type="button" onclick="showDetails('project2')">View Project Two</button>
+            </div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="skills">
+            <div class="skill-box" style="cursor:pointer;">
+                <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png">
+                <p>Helpdesk Support</p>
+                <button type="button" class="btn" onclick="showDetails('skill1')">View Details</button>
+            </div>
+
+            <div class="skill-box" style="cursor:pointer;">
+                <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png">
+                <p>Cybersecurity</p>
+                <button type="button" class="btn" onclick="showDetails('skill2')">View Details</button>
+            </div>
+
+            <div class="skill-box" style="cursor:pointer;">
+                <img src="https://cdn-icons-png.flaticon.com/512/483/483947.png">
+                <p>Networking</p>
+                <button type="button" class="btn" onclick="showDetails('skill3')">View Details</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="detail-panel" class="detail-panel">
+    <h2 id="detail-title">Details</h2>
+    <div id="detail-content" class="detail-content">Click a project, skill, or page button to show information here.</div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="about" class="page" style="padding: 60px 80px; text-align: center;">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; margin-bottom: 40px;">
+        <img src="Screenshot 2026-05-07 030905.png" style="width: 120px; height: 120px; border-radius: 50%; border: 6px solid #eee; object-fit: cover;">
+        <h2 style="font-size: 32px; font-weight: bold;">Christel Mish R. Viñas</h2>
+        <div style="font-size: 14px;">
+            <p><strong>@christelmish'</strong></p>
+            <p>christelmishs@gmail.com</p>
+            <p>+63 938 922 0557</p>
+            <p>Lipa City, Batangas</p>
+        </div>
+    </div>
+
+    <div style="max-width: 800px; margin: 0 auto 30px; text-align: center; line-height: 1.8; font-size: 16px;">
+        <p>I am a computer engineering technology student with a strong passion for technology and design. I enjoy creating clean and user-friendly interfaces using tools like Figma. I have a growing interest in UI/UX design and how it improves user experience. I also have basic knowledge in networking and cybersecurity. I am exploring new trends in digital design and technology. I am always eager to learn new skills and improve my abilities. I pay attention to details to make my designs more effective and visually appealing. I enjoy working on projects that challenge my creativity and problem-solving skills. I aim to build modern and functional digital solutions. In the future, my goal is to become a professional designer and developer who creates impactful user experiences.</p>
+    </div>
+
+    <button class="back-btn" onclick="showPage('home')">← BACK</button>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="page" style="padding: 60px 80px; text-align: center;">
+    <h2 style="font-size: 32px; font-weight: bold; margin-bottom: 40px;">Get In Touch</h2>
+    
+    <div style="max-width: 600px; margin: 0 auto;">
+        <p style="font-size: 18px; margin-bottom: 20px;"><strong>Email:</strong> christelmishs@gmail.com</p>
+        <p style="font-size: 18px; margin-bottom: 20px;"><strong>Phone:</strong> +63 938 922 0557</p>
+        <p style="font-size: 18px; margin-bottom: 20px;"><strong>Location:</strong> Imus City, Batangas</p>
+        <p style="font-size: 18px; margin-bottom: 40px;"><strong>Social:</strong> @christelmishs</p>
+        
+        <p style="font-size: 16px; line-height: 1.8; color: #666;">Feel free to reach out to me for any inquiries, collaboration opportunities, or just to say hello! I'm always interested in connecting with professionals in the tech industry.</p>
+    </div>
+
+    <button class="back-btn" onclick="showPage('home')">← BACK</button>
+</div>
+
+<!-- PROJECT 1: HELPDESK SUPPORT -->
+<div id="project1" class="page" style="padding: 60px 80px;">
+    <h2 style="font-size: 28px; font-weight: bold; margin-bottom: 20px;">Helpdesk Support and Ticketing System</h2>
+    <p style="margin-bottom: 20px;">The Helpdesk Support System is a platform designed to assist users in reporting technical issues and receiving support efficiently. It helps IT staff manage, track, and resolve problems through an organized ticketing system.</p>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">💡 Key Features</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li style="margin-bottom: 8px;">Provide fast and reliable technical support</li>
+        <li style="margin-bottom: 8px;">Organize and track user concerns</li>
+        <li style="margin-bottom: 8px;">Improve communication between users and IT staff</li>
+        <li style="margin-bottom: 8px;">Monitor and resolve issues efficiently</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">👥 Target Users</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li style="margin-bottom: 8px;"><strong>Users (Students/Employees)</strong> – report problems</li>
+        <li style="margin-bottom: 8px;"><strong>IT Support Staff</strong> – solve issues</li>
+        <li style="margin-bottom: 8px;"><strong>Admin</strong> – manages system and users</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🔄 System Flow</h3>
+    <ol style="margin-left: 40px;">
+        <li style="margin-bottom: 8px;">User logs in</li>
+        <li style="margin-bottom: 8px;">User submits a ticket</li>
+        <li style="margin-bottom: 8px;">Ticket is received by IT staff</li>
+        <li style="margin-bottom: 8px;">Staff updates status (Pending → In Progress → Resolved)</li>
+        <li style="margin-bottom: 8px;">User receives updates</li>
+    </ol>
+
+    <button class="back-btn" onclick="showPage('home')">← BACK</button>
+</div>
+
+<!-- PROJECT 2: NETWORKING -->
+<div id="project2" class="page" style="padding: 60px 80px;">
+    <h2 style="font-size: 28px; font-weight: bold; margin-bottom: 20px;">Networking Project</h2>
+    <p style="margin-bottom: 20px;">A comprehensive networking project covering fundamental concepts to advanced configurations.</p>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🌐 Basic Networking</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Understanding IP addressing (IPv4)</li>
+        <li>Subnetting basics</li>
+        <li>Configuring LAN and WAN connections</li>
+        <li>Setting up wired and wireless networks</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">📡 Network Devices</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Router configuration</li>
+        <li>Switch setup and management</li>
+        <li>Access Point (Wi-Fi setup)</li>
+        <li>Basic firewall configuration</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">⚙️ Network Configuration</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Assigning IP addresses (static & DHCP)</li>
+        <li>Default gateway and DNS setup</li>
+        <li>Configuring network interfaces</li>
+        <li>Troubleshooting connectivity issues</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🔧 Troubleshooting Skills</h3>
+    <ul style="margin-left: 40px;">
+        <li>Diagnosing network problems</li>
+        <li>Checking cables and connections</li>
+        <li>Using basic tools (ping, traceroute)</li>
+        <li>Resolving internet and LAN issues</li>
+    </ul>
+
+    <button class="back-btn" onclick="showPage('home')">← BACK</button>
+</div>
+
+<!-- SKILL 1: HELPDESK SUPPORT -->
+<div id="skill1" class="page" style="padding: 60px 80px;">
+    <h2 style="font-size: 28px; font-weight: bold; margin-bottom: 20px;">Helpdesk Support</h2>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🛠️ Technical Skills</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Troubleshooting hardware (PCs, printers, peripherals)</li>
+        <li>Troubleshooting software (OS, applications)</li>
+        <li>Basic networking (IP address, LAN, WiFi, routers)</li>
+        <li>Installing and configuring software</li>
+        <li>Understanding operating systems (Windows, macOS)</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🌐 Networking Skills</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Basic knowledge of TCP/IP</li>
+        <li>Setting up and maintaining internet connections</li>
+        <li>Diagnosing connectivity issues</li>
+        <li>Familiarity with routers and switches</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">📋 Organizational Skills</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Managing multiple support tickets</li>
+        <li>Prioritizing tasks (urgent vs normal issues)</li>
+        <li>Keeping records and documentation</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">⏰ Time Management</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Handling multiple users efficiently</li>
+        <li>Responding within deadlines</li>
+        <li>Working under pressure</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🔒 Basic Security Awareness</h3>
+    <ul style="margin-left: 40px;">
+        <li>Understanding of passwords and authentication</li>
+        <li>Awareness of phishing and cyber threats</li>
+        <li>Following security protocols</li>
+    </ul>
+
+    <button class="back-btn" onclick="showPage('home')">← BACK</button>
+</div>
+
+<!-- SKILL 2: CYBERSECURITY -->
+<div id="skill2" class="page" style="padding: 60px 80px;">
+    <h2 style="font-size: 28px; font-weight: bold; margin-bottom: 20px;">Cybersecurity</h2>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🛡️ Technical Skills</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Understanding of networks (IP, firewalls, VPN)</li>
+        <li>Knowledge of operating systems (Windows, Linux)</li>
+        <li>Malware detection and prevention</li>
+        <li>System and network monitoring</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🔐 Security Skills</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Risk assessment</li>
+        <li>Vulnerability scanning</li>
+        <li>Incident response</li>
+        <li>Encryption basics</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">💭 Soft Skills</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Attention to detail</li>
+        <li>Problem-solving</li>
+        <li>Analytical thinking</li>
+        <li>Communication skills</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🛠️ Common Security Tools</h3>
+    <ul style="margin-left: 40px;">
+        <li>Antivirus software</li>
+        <li>Firewalls</li>
+        <li>Intrusion Detection Systems (IDS)</li>
+        <li>VPN (Virtual Private Network)</li>
+    </ul>
+
+    <button class="back-btn" onclick="showPage('home')">← BACK</button>
+</div>
+
+<!-- SKILL 3: NETWORKING -->
+<div id="skill3" class="page" style="padding: 60px 80px;">
+    <h2 style="font-size: 28px; font-weight: bold; margin-bottom: 20px;">Networking</h2>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🌐 Basic Networking</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Understanding IP addressing (IPv4)</li>
+        <li>Subnetting basics</li>
+        <li>Configuring LAN and WAN connections</li>
+        <li>Setting up wired and wireless networks</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">📡 Network Devices</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Router configuration</li>
+        <li>Switch setup and management</li>
+        <li>Access Point (Wi-Fi setup)</li>
+        <li>Basic firewall configuration</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">⚙️ Network Configuration</h3>
+    <ul style="margin-left: 40px; margin-bottom: 20px;">
+        <li>Assigning IP addresses (static & DHCP)</li>
+        <li>Default gateway and DNS setup</li>
+        <li>Configuring network interfaces</li>
+        <li>Troubleshooting connectivity issues</li>
+    </ul>
+
+    <h3 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">🔧 Troubleshooting Skills</h3>
+    <ul style="margin-left: 40px;">
+        <li>Diagnosing network problems</li>
+        <li>Checking cables and connections</li>
+        <li>Using basic tools (ping, traceroute)</li>
+        <li>Resolving internet and LAN issues</li>
+    </ul>
+
+    <button class="back-btn" onclick="showPage('home')">← BACK</button>
+</div>
+
+<!-- PROJECTS PAGE -->
+<div id="projects" class="page" style="padding: 60px 80px;">
+    <h2 style="font-size: 32px; font-weight: bold; margin-bottom: 40px;">My Projects</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; max-width: 1000px; margin: 0 auto;">
+        <div style="cursor: pointer; background: #ececec; padding: 30px; border-radius: 15px; text-align: center; transition: all 0.3s; box-shadow: 0 8px 15px rgba(0,0,0,0.2);" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" style="width: 100px; margin-bottom: 20px;">
+            <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">Helpdesk Support</h3>
+            <p style="color: #666; margin-bottom: 15px;">Ticketing system for support management</p>
+            <button type="button" class="btn" onclick="showDetails('project1')" style="width: 100%; justify-self: unset;">View Details</button>
+        </div>
+
+        <div style="cursor: pointer; background: #ececec; padding: 30px; border-radius: 15px; text-align: center; transition: all 0.3s; box-shadow: 0 8px 15px rgba(0,0,0,0.2);" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            <img src="https://cdn-icons-png.flaticon.com/512/4149/4149676.png" style="width: 100px; margin-bottom: 20px;">
+            <h3 style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">Networking Project</h3>
+            <p style="color: #666; margin-bottom: 15px;">Comprehensive networking configuration guide</p>
+            <button type="button" class="btn" onclick="showDetails('project2')" style="width: 100%; justify-self: unset;">View Details</button>
+        </div>
+    </div>
+
+    <button class="back-btn" onclick="showPage('home')">← BACK</button>
+</div>
+
+<script>
+    function showPage(pageId) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+        const selectedPage = document.getElementById(pageId);
+        if (selectedPage) {
+            selectedPage.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function showDetails(pageId) {
+        const source = document.getElementById(pageId);
+        const panel = document.getElementById('detail-panel');
+        const title = document.getElementById('detail-title');
+        const content = document.getElementById('detail-content');
+        if (!source || !panel || !title || !content) return;
+
+        const heading = source.querySelector('h2') || source.querySelector('h1');
+        title.textContent = heading ? heading.textContent : 'Details';
+        content.innerHTML = '';
+        const clone = source.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.classList.remove('page', 'active');
+        clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+        clone.querySelectorAll('.back-btn, #detail-panel').forEach(el => el.remove());
+        content.appendChild(clone);
+        panel.classList.add('active');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+</script>
+
+</body>
+</html>
